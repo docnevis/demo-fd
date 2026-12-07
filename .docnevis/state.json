@@ -2,9 +2,9 @@
   "version": 1,
   "sources": {
     "github.com/docnevis/demo-fd": {
-      "commit": "10f33263de173eb636121cc16827d29fbbef27ee",
-      "facts_sha256": "9b2754aee6c467432d0935d5ee9cc2b3efd75c3c2be2f8703c4f7b939913b7a8",
-      "synced_at": "2026-12-07T20:30:40+00:00"
+      "commit": "f57c9a5e929a839604bbf1ee878db2e41a371363",
+      "facts_sha256": "0da9d5371fdf695adfe2787395e0c4fe76e7cbf7c36cdd21f10321e55b3e2db6",
+      "synced_at": "2026-12-07T21:00:29+00:00"
     }
   }
 }

@@ -8,17 +8,70 @@
    {"name": "default", "fields": {"enabled_by_default": "no"}},
    {"name": "usejemalloc", "fields": {"enabled_by_default": "yes"}}
   ]},
-  {"file": "src/cli.rs", "type": "cli_flag#fields", "key": "3e23fb8750020ba9", "facts": [
+  {"file": "src/cli.rs", "type": "cli_flag", "key": "fcc018ba2d2affb8", "facts": [
+   {"name": "--absolute-path", "fields": {"aliases": "", "default": "false", "description": "Show absolute instead of relative paths", "possible_values": "none", "short": "-a", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 239, "quote": "pub absolute_path: bool,"}]},
+   {"name": "--and", "fields": {"aliases": "", "default": "", "description": "Additional search patterns that need to be matched", "possible_values": "none", "short": "", "short_help": "no", "value_name": "pattern"}, "evidence": [{"line": 222, "quote": "long = \"and\","}]},
+   {"name": "--base-directory", "fields": {"aliases": "", "default": "", "description": "Change current working directory", "possible_values": "none", "short": "-C", "short_help": "no", "value_name": "path"}, "evidence": [{"line": 657, "quote": "pub base_directory: Option<PathBuf>,"}]},
+   {"name": "--batch-size", "fields": {"aliases": "", "default": "0", "description": "Max number of arguments to run as a batch size with -X", "possible_values": "none", "short": "", "short_help": "no", "value_name": "size"}, "evidence": [{"line": 529, "quote": "pub batch_size: usize,"}]},
+   {"name": "--case-sensitive", "fields": {"aliases": "", "default": "false", "description": "Case-sensitive search (default: smart case)", "possible_values": "none", "short": "-s", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 157, "quote": "pub case_sensitive: bool,"}]},
+   {"name": "--changed-before", "fields": {"aliases": "--change-older-than, --older", "default": "", "description": "Filter by file modification time (older than)", "possible_values": "none", "short": "", "short_help": "yes", "value_name": "date|dur"}, "evidence": [{"line": 478, "quote": "pub changed_before: Option<String>,"}]},
+   {"name": "--changed-within", "fields": {"aliases": "--change-newer-than, --newer, --changed-after", "default": "", "description": "Filter by file modification time (newer than)", "possible_values": "none", "short": "", "short_help": "yes", "value_name": "date|dur"}, "evidence": [{"line": 458, "quote": "pub changed_within: Option<String>,"}]},
+   {"name": "--color", "fields": {"aliases": "", "default": "auto", "description": "When to use colors", "possible_values": "auto, always, never", "short": "-c", "short_help": "yes", "value_name": "when"}, "evidence": [{"line": 551, "quote": "pub color: ColorWhen,"}]},
+   {"name": "--count", "fields": {"aliases": "", "default": "false", "description": "Print the number of results instead of the results", "possible_values": "none", "short": "", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 632, "quote": "pub count: bool,"}]},
+   {"name": "--exact", "fields": {"aliases": "", "default": "false", "description": "Match the entire filename exactly (literal, non-substring)", "possible_values": "none", "short": "", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 216, "quote": "pub exact: bool,"}]},
+   {"name": "--exact-depth", "fields": {"aliases": "", "default": "", "description": "Only show search results at the exact given depth", "possible_values": "none", "short": "", "short_help": "no", "value_name": "depth"}, "evidence": [{"line": 326, "quote": "exact_depth: Option<usize>,"}]},
+   {"name": "--exclude", "fields": {"aliases": "", "default": "", "description": "Exclude entries that match the given glob pattern", "possible_values": "none", "short": "-E", "short_help": "yes", "value_name": "glob"}, "evidence": [{"line": 342, "quote": "pub exclude: Vec<String>,"}]},
+   {"name": "--exec", "fields": {"aliases": "", "default": "", "description": "Execute a command for each search result", "possible_values": "none", "short": "-x", "short_help": "yes", "value_name": "cmd"}, "evidence": [{"line": 914, "quote": "cmd.arg(Arg::new(\"exec\")"}]},
+   {"name": "--exec-batch", "fields": {"aliases": "", "default": "", "description": "Execute a command with all search results at once", "possible_values": "none", "short": "-X", "short_help": "yes", "value_name": "cmd"}, "evidence": [{"line": 959, "quote": ".long(\"exec-batch\")"}]},
+   {"name": "--extension", "fields": {"aliases": "", "default": "", "description": "Filter by extension", "possible_values": "none", "short": "-e", "short_help": "yes", "value_name": "ext"}, "evidence": [{"line": 405, "quote": "long = \"extension\","}]},
+   {"name": "--fixed-strings", "fields": {"aliases": "--literal", "default": "false", "description": "Treat pattern as literal string instead of regex", "possible_values": "none", "short": "-F", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 203, "quote": "pub fixed_strings: bool,"}]},
+   {"name": "--follow", "fields": {"aliases": "--dereference", "default": "false", "description": "Follow symbolic links", "possible_values": "none", "short": "-L", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 267, "quote": "pub follow: bool,"}]},
+   {"name": "--format", "fields": {"aliases": "", "default": "", "description": "Print results according to template", "possible_values": "none", "short": "", "short_help": "yes", "value_name": "fmt"}, "evidence": [{"line": 508, "quote": "pub format: Option<String>,"}]},
+   {"name": "--full-path", "fields": {"aliases": "", "default": "false", "description": "Search full abs. path (default: filename only)", "possible_values": "none", "short": "-p", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 282, "quote": "pub full_path: bool,"}]},
+   {"name": "--glob", "fields": {"aliases": "", "default": "false", "description": "Glob-based search (default: regular expression)", "possible_values": "none", "short": "-g", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 179, "quote": "pub glob: bool,"}]},
+   {"name": "--hidden", "fields": {"aliases": "", "default": "false", "description": "Search hidden files and directories", "possible_values": "none", "short": "-H", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 56, "quote": "pub hidden: bool,"}]},
+   {"name": "--hyperlink", "fields": {"aliases": "--hyper", "default": "never", "description": "Add hyperlinks to output paths", "possible_values": "auto, always, never", "short": "", "short_help": "yes", "value_name": "when"}, "evidence": [{"line": 569, "quote": "pub hyperlink: HyperlinkWhen,"}]},
+   {"name": "--ignore-case", "fields": {"aliases": "", "default": "false", "description": "Case-insensitive search (default: smart case)", "possible_values": "none", "short": "-i", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 169, "quote": "pub ignore_case: bool,"}]},
+   {"name": "--ignore-contain", "fields": {"aliases": "", "default": "", "description": "Ignore directories containing the named entry.", "possible_values": "none", "short": "", "short_help": "yes", "value_name": "name"}, "evidence": [{"line": 573, "quote": "pub ignore_contain: Vec<String>,"}]},
+   {"name": "--ignore-file", "fields": {"aliases": "", "default": "", "description": "Add a custom ignore-file in '.gitignore' format", "possible_values": "none", "short": "", "short_help": "no", "value_name": "path"}, "evidence": [{"line": 539, "quote": "pub ignore_file: Vec<PathBuf>,"}]},
+   {"name": "--list-details", "fields": {"aliases": "", "default": "false", "description": "Use a long listing format with file metadata", "possible_values": "none", "short": "-l", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 256, "quote": "pub list_details: bool,"}]},
+   {"name": "--max-depth", "fields": {"aliases": "--maxdepth", "default": "", "description": "Set maximum search depth (default: none)", "possible_values": "none", "short": "-d", "short_help": "yes", "value_name": "depth"}, "evidence": [{"line": 306, "quote": "max_depth: Option<usize>,"}]},
+   {"name": "--max-results", "fields": {"aliases": "", "default": "", "description": "Limit the number of search results", "possible_values": "none", "short": "", "short_help": "no", "value_name": "count"}, "evidence": [{"line": 597, "quote": "max_results: Option<usize>,"}]},
+   {"name": "--min-depth", "fields": {"aliases": "--mindepth", "default": "", "description": "Only show search results starting at the given depth.", "possible_values": "none", "short": "", "short_help": "no", "value_name": "depth"}, "evidence": [{"line": 318, "quote": "min_depth: Option<usize>,"}]},
+   {"name": "--no-ignore", "fields": {"aliases": "", "default": "false", "description": "Do not respect .(git|fd)ignore files", "possible_values": "none", "short": "-I", "short_help": "yes", "value_name": "none"}, "evidence": [{"line": 75, "quote": "pub no_ignore: bool,"}]},
+   {"name": "--no-ignore-parent", "fields": {"aliases": "", "default": "false", "description": "Do not respect .(git|fd)ignore files in parent directories", "possible_values": "none", "short": "", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 127, "quote": "pub no_ignore_parent: bool,"}]},
+   {"name": "--no-ignore-vcs", "fields": {"aliases": "", "default": "false", "description": "Do not respect .gitignore files", "possible_values": "none", "short": "", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 90, "quote": "pub no_ignore_vcs: bool,"}]},
+   {"name": "--no-require-git", "fields": {"aliases": "", "default": "false", "description": "", "possible_values": "none", "short": "", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 112, "quote": "pub no_require_git: bool,"}]},
+   {"name": "--one-file-system", "fields": {"aliases": "--mount, --xdev", "default": "false", "description": "By default, fd will traverse the file system tree as far as other options dictate.", "possible_values": "none", "short": "", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 725, "quote": "pub one_file_system: bool,"}]},
+   {"name": "--owner", "fields": {"aliases": "", "default": "", "description": "Filter by owning user and/or group", "possible_values": "none", "short": "-o", "short_help": "yes", "value_name": "user:group"}, "evidence": [{"line": 493, "quote": "pub owner: Option<OwnerFilter>,"}]},
+   {"name": "--path-separator", "fields": {"aliases": "", "default": "", "description": "Set path separator when printing file paths", "possible_values": "none", "short": "", "short_help": "no", "value_name": "separator"}, "evidence": [{"line": 679, "quote": "pub path_separator: Option<String>,"}]},
+   {"name": "--print0", "fields": {"aliases": "", "default": "false", "description": "Separate search results by the null character", "possible_values": "none", "short": "-0", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 287, "quote": "long = \"print0\","}]},
+   {"name": "--prune", "fields": {"aliases": "", "default": "false", "description": "Do not traverse into directories that match the search criteria. If you want to exclude specific directories, use the '--exclude=…' option.", "possible_values": "none", "short": "", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 349, "quote": "pub prune: bool,"}]},
+   {"name": "--quiet", "fields": {"aliases": "--has-results", "default": "false", "description": "Print nothing, exit code 0 if match found, 1 otherwise", "possible_values": "none", "short": "-q", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 623, "quote": "pub quiet: bool,"}]},
+   {"name": "--regex", "fields": {"aliases": "", "default": "false", "description": "Regular-expression based search (default)", "possible_values": "none", "short": "", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 190, "quote": "pub regex: bool,"}]},
+   {"name": "--search-path", "fields": {"aliases": "", "default": "", "description": "Provides paths to search as an alternative to the positional <path> argument", "possible_values": "none", "short": "", "short_help": "no", "value_name": "search-path"}, "evidence": [{"line": 702, "quote": "search_path: Vec<PathBuf>,"}]},
+   {"name": "--show-errors", "fields": {"aliases": "", "default": "false", "description": "Show filesystem errors", "possible_values": "none", "short": "", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 642, "quote": "pub show_errors: bool,"}]},
+   {"name": "--size", "fields": {"aliases": "", "default": "", "description": "Limit results based on the size of files", "possible_values": "none", "short": "-S", "short_help": "yes", "value_name": "size"}, "evidence": [{"line": 435, "quote": "pub size: Vec<SizeFilter>,"}]},
+   {"name": "--strip-cwd-prefix", "fields": {"aliases": "", "default": "", "description": "By default, relative paths are prefixed with './' when -x/--exec, -X/--exec-batch, or -0/--print0 are given, to reduce the risk of a path starting with '-' being treated as a command line option.", "possible_values": "auto, always, never", "short": "", "short_help": "no", "value_name": "when"}, "evidence": [{"line": 717, "quote": "strip_cwd_prefix: Option<Option<StripCwdWhen>>,"}]},
+   {"name": "--threads", "fields": {"aliases": "", "default": "", "description": "Set number of threads to use for searching & executing (default: number of available CPU cores, up to a maximum of 64). Values above 1024 are rejected.", "possible_values": "none", "short": "-j", "short_help": "no", "value_name": "num"}, "evidence": [{"line": 579, "quote": "pub threads: Option<NonZeroUsize>,"}]},
+   {"name": "--type", "fields": {"aliases": "", "default": "", "description": "Filter by type: file (f), directory (d/dir), symlink (l), executable (x), empty (e), socket (s), pipe (p), char-device (c), block-device (b)", "possible_values": "file, directory, symlink, block-device, char-device, executable, empty, socket, pipe", "short": "-t", "short_help": "yes", "value_name": "filetype"}, "evidence": [{"line": 386, "quote": "long = \"type\","}]},
+   {"name": "--unrestricted", "fields": {"aliases": "", "default": "false", "description": "Unrestricted search, alias for '--no-ignore --hidden'", "possible_values": "none", "short": "-u", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 140, "quote": "long = \"unrestricted\","}]},
+   {"name": "-1", "fields": {"aliases": "", "default": "false", "description": "Limit search to a single result", "possible_values": "none", "short": "-1", "short_help": "no", "value_name": "none"}, "evidence": [{"line": 602, "quote": "short = '1',"}]},
+   {"name": "path", "fields": {"aliases": "", "default": "", "description": "the root directories for the filesystem search (optional, requires pattern first)", "possible_values": "none", "short": "", "short_help": "yes", "value_name": "path"}, "evidence": [{"line": 689, "quote": "path: Vec<PathBuf>,"}]},
+   {"name": "pattern", "fields": {"aliases": "", "default": "", "description": "the search pattern (a regular expression, unless '--glob' is used; optional)", "possible_values": "none", "short": "", "short_help": "yes", "value_name": "pattern"}, "evidence": [{"line": 668, "quote": "pub pattern: Option<String>,"}]}
+  ]},
+  {"file": "src/cli.rs", "type": "cli_flag#fields", "key": "a09568052966fe8f", "facts": [
    {"name": "-1", "fields": {"aliases": "none", "default": "false", "description": "Limit the search to a single result and quit immediately.", "possible_values": "none", "short": "-1", "short_help": "no", "value_name": "none"}},
    {"name": "-absolutepath", "fields": {"aliases": "none", "default": "false", "description": "Show absolute instead of relative paths.", "possible_values": "none", "short": "-a", "short_help": "yes", "value_name": "none"}},
-   {"name": "-and", "fields": {"aliases": "none", "default": "none", "description": "Add extra search patterns that must all match.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "pattern"}},
+   {"name": "-and", "fields": {"aliases": "none", "default": "none", "description": "Add an additional search pattern that must also match.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "pattern"}},
    {"name": "-basedirectory", "fields": {"aliases": "none", "default": "none", "description": "Change the current working directory of fd to the given path.", "possible_values": "none", "short": "-C", "short_help": "no", "value_name": "path"}},
-   {"name": "-batchsize", "fields": {"aliases": "none", "default": "0", "description": "Maximum number of arguments to pass to a -X command per batch.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "size"}},
+   {"name": "-batchsize", "fields": {"aliases": "none", "default": "0", "description": "Maximum number of arguments to pass to each -X command run.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "size"}},
    {"name": "-casesensitive", "fields": {"aliases": "none", "default": "false", "description": "Perform a case-sensitive search.", "possible_values": "none", "short": "-s", "short_help": "yes", "value_name": "none"}},
-   {"name": "-changedbefore", "fields": {"aliases": "change-older-than, older", "default": "none", "description": "Filter by file modification time, showing entries older than the given date or duration.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "date|dur"}},
-   {"name": "-changedwithin", "fields": {"aliases": "change-newer-than, newer, changed-after", "default": "none", "description": "Filter by file modification time, showing entries newer than the given date or duration.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "date|dur"}},
+   {"name": "-changedbefore", "fields": {"aliases": "change-older-than, older", "default": "none", "description": "Filter by file modification time (older than).", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "date|dur"}},
+   {"name": "-changedwithin", "fields": {"aliases": "change-newer-than, newer, changed-after", "default": "none", "description": "Filter by file modification time (newer than).", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "date|dur"}},
    {"name": "-color", "fields": {"aliases": "none", "default": "auto", "description": "Declare when to use color for the pattern match output.", "possible_values": "auto, always, never", "short": "-c", "short_help": "yes", "value_name": "when"}},
-   {"name": "-exact", "fields": {"aliases": "none", "default": "false", "description": "Match the entire filename exactly, without substring matching.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
+   {"name": "-count", "fields": {"aliases": "none", "default": "false", "description": "Print only the number of search results instead of the results themselves.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "none"}},
+   {"name": "-exact", "fields": {"aliases": "none", "default": "false", "description": "Match the entire filename exactly.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
    {"name": "-exactdepth", "fields": {"aliases": "none", "default": "none", "description": "Only show search results at the exact given depth.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "depth"}},
    {"name": "-exclude", "fields": {"aliases": "none", "default": "none", "description": "Exclude entries that match the given glob pattern.", "possible_values": "none", "short": "-E", "short_help": "yes", "value_name": "glob"}},
    {"name": "-exec", "fields": {"aliases": "none", "default": "none", "description": "Execute a command for each search result.", "possible_values": "none", "short": "-x", "short_help": "yes", "value_name": "cmd"}},
@@ -26,49 +79,60 @@
    {"name": "-extension", "fields": {"aliases": "none", "default": "none", "description": "Filter results by file extension.", "possible_values": "none", "short": "-e", "short_help": "yes", "value_name": "ext"}},
    {"name": "-fixedstrings", "fields": {"aliases": "literal", "default": "false", "description": "Treat the pattern as a literal string instead of a regular expression.", "possible_values": "none", "short": "-F", "short_help": "no", "value_name": "none"}},
    {"name": "-follow", "fields": {"aliases": "dereference", "default": "false", "description": "Follow symbolic links.", "possible_values": "none", "short": "-L", "short_help": "yes", "value_name": "none"}},
-   {"name": "-format", "fields": {"aliases": "none", "default": "none", "description": "Print results according to the given template.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "fmt"}},
+   {"name": "-format", "fields": {"aliases": "none", "default": "none", "description": "Print results according to a template instead of the normal path.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "fmt"}},
    {"name": "-fullpath", "fields": {"aliases": "none", "default": "false", "description": "Match the pattern against the full absolute path instead of only the filename.", "possible_values": "none", "short": "-p", "short_help": "yes", "value_name": "none"}},
    {"name": "-glob", "fields": {"aliases": "none", "default": "false", "description": "Perform a glob-based search instead of a regular expression search.", "possible_values": "none", "short": "-g", "short_help": "yes", "value_name": "none"}},
    {"name": "-hidden", "fields": {"aliases": "none", "default": "false", "description": "Search hidden files and directories.", "possible_values": "none", "short": "-H", "short_help": "yes", "value_name": "none"}},
-   {"name": "-hyperlink", "fields": {"aliases": "hyper", "default": "never", "description": "Add terminal hyperlinks to file:// URLs for each output path.", "possible_values": "auto, always, never", "short": "none", "short_help": "yes", "value_name": "when"}},
+   {"name": "-hyperlink", "fields": {"aliases": "hyper", "default": "never", "description": "Add terminal hyperlinks to output paths.", "possible_values": "auto, always, never", "short": "none", "short_help": "yes", "value_name": "when"}},
    {"name": "-ignorecase", "fields": {"aliases": "none", "default": "false", "description": "Perform a case-insensitive search.", "possible_values": "none", "short": "-i", "short_help": "yes", "value_name": "none"}},
    {"name": "-ignorecontain", "fields": {"aliases": "none", "default": "none", "description": "Ignore directories containing the named entry.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "name"}},
-   {"name": "-ignorefile", "fields": {"aliases": "none", "default": "none", "description": "Add a custom ignore file in .gitignore format.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "path"}},
-   {"name": "-listdetails", "fields": {"aliases": "none", "default": "false", "description": "Use a detailed listing format with file metadata, like ls -l.", "possible_values": "none", "short": "-l", "short_help": "yes", "value_name": "none"}},
-   {"name": "-maxdepth", "fields": {"aliases": "maxdepth", "default": "none", "description": "Limit directory traversal to the given depth.", "possible_values": "none", "short": "-d", "short_help": "yes", "value_name": "depth"}},
+   {"name": "-ignorefile", "fields": {"aliases": "none", "default": "none", "description": "Add a custom ignore-file in gitignore format.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "path"}},
+   {"name": "-listdetails", "fields": {"aliases": "none", "default": "false", "description": "Use a long listing format with file metadata.", "possible_values": "none", "short": "-l", "short_help": "yes", "value_name": "none"}},
+   {"name": "-maxdepth", "fields": {"aliases": "maxdepth", "default": "none", "description": "Limit directory traversal to a given depth.", "possible_values": "none", "short": "-d", "short_help": "yes", "value_name": "depth"}},
    {"name": "-maxresults", "fields": {"aliases": "none", "default": "none", "description": "Limit the number of search results and quit immediately.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "count"}},
    {"name": "-mindepth", "fields": {"aliases": "mindepth", "default": "none", "description": "Only show search results starting at the given depth.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "depth"}},
-   {"name": "-noignore", "fields": {"aliases": "none", "default": "false", "description": "Do not respect .gitignore, .ignore, .fdignore, or global ignore files.", "possible_values": "none", "short": "-I", "short_help": "yes", "value_name": "none"}},
+   {"name": "-noignore", "fields": {"aliases": "none", "default": "false", "description": "Do not respect .(git|fd)ignore files.", "possible_values": "none", "short": "-I", "short_help": "yes", "value_name": "none"}},
    {"name": "-noignoreparent", "fields": {"aliases": "none", "default": "false", "description": "Do not respect ignore files in parent directories.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
    {"name": "-noignorevcs", "fields": {"aliases": "none", "default": "false", "description": "Do not respect .gitignore files.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
-   {"name": "-norequiregit", "fields": {"aliases": "none", "default": "false", "description": "Respect git ignore rules even when not inside a git repository.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
+   {"name": "-norequiregit", "fields": {"aliases": "none", "default": "false", "description": "Respect gitignore rules even outside a git repository.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
    {"name": "-onefilesystem", "fields": {"aliases": "mount, xdev", "default": "false", "description": "Do not descend into a different file system than the one fd started in.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
-   {"name": "-owner", "fields": {"aliases": "none", "default": "none", "description": "Filter files by owning user and/or group.", "possible_values": "none", "short": "-o", "short_help": "yes", "value_name": "user:group"}},
-   {"name": "-pathseparator", "fields": {"aliases": "none", "default": "OS-specific separator", "description": "Set the path separator used when printing file paths.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "separator"}},
-   {"name": "-print0", "fields": {"aliases": "none", "default": "false", "description": "Separate search results with the null character instead of newlines.", "possible_values": "none", "short": "-0", "short_help": "no", "value_name": "none"}},
+   {"name": "-owner", "fields": {"aliases": "none", "default": "none", "description": "Filter files by their owning user and/or group.", "possible_values": "none", "short": "-o", "short_help": "yes", "value_name": "user:group"}},
+   {"name": "-pathseparator", "fields": {"aliases": "none", "default": "OS-specific separator", "description": "Set the path separator to use when printing file paths.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "separator"}},
+   {"name": "-print0", "fields": {"aliases": "none", "default": "false", "description": "Separate search results by the null character instead of newlines.", "possible_values": "none", "short": "-0", "short_help": "no", "value_name": "none"}},
    {"name": "-prune", "fields": {"aliases": "none", "default": "false", "description": "Do not traverse into directories that match the search criteria.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
-   {"name": "-quiet", "fields": {"aliases": "has-results", "default": "false", "description": "Print nothing; exit with code 0 if a match is found, 1 otherwise.", "possible_values": "none", "short": "-q", "short_help": "no", "value_name": "none"}},
+   {"name": "-quiet", "fields": {"aliases": "has-results", "default": "false", "description": "Print nothing, exit with code 0 if a match is found and 1 otherwise.", "possible_values": "none", "short": "-q", "short_help": "no", "value_name": "none"}},
    {"name": "-regex", "fields": {"aliases": "none", "default": "false", "description": "Perform a regular-expression based search.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
    {"name": "-searchpath", "fields": {"aliases": "none", "default": "none", "description": "Provide paths to search as an alternative to the positional path argument.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "search-path"}},
-   {"name": "-showerrors", "fields": {"aliases": "none", "default": "false", "description": "Show filesystem errors such as permission problems or dead symlinks.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
+   {"name": "-showerrors", "fields": {"aliases": "none", "default": "false", "description": "Show filesystem errors.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
    {"name": "-size", "fields": {"aliases": "none", "default": "none", "description": "Limit results based on the size of files.", "possible_values": "none", "short": "-S", "short_help": "yes", "value_name": "size"}},
-   {"name": "-stripcwdprefix", "fields": {"aliases": "none", "default": "auto", "description": "Strip the ./ prefix from relative paths printed in the output.", "possible_values": "auto, always, never", "short": "none", "short_help": "no", "value_name": "when"}},
-   {"name": "-threads", "fields": {"aliases": "none", "default": "number of CPU cores, up to a maximum of 64", "description": "Set the number of threads used for searching and executing.", "possible_values": "none", "short": "-j", "short_help": "no", "value_name": "num"}},
-   {"name": "-type", "fields": {"aliases": "none", "default": "none", "description": "Filter results by entry type.", "possible_values": "file (f), directory (d, dir, directory), symlink (l), executable (x), empty (e), socket (s), pipe (p), char-device (c), block-device (b)", "short": "-t", "short_help": "yes", "value_name": "filetype"}},
-   {"name": "-unrestricted", "fields": {"aliases": "none", "default": "false", "description": "Perform an unrestricted search that includes ignored and hidden files, as an alias for --no-ignore --hidden.", "possible_values": "none", "short": "-u", "short_help": "no", "value_name": "none"}},
-   {"name": "path", "fields": {"aliases": "none", "default": "current working directory", "description": "Root directories for the filesystem search.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "path"}},
-   {"name": "pattern", "fields": {"aliases": "none", "default": "none", "description": "The search pattern: a regular expression, or a glob pattern when --glob is used. Optional.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "pattern"}}
+   {"name": "-stripcwdprefix", "fields": {"aliases": "none", "default": "auto", "description": "Control whether the ./ prefix is stripped from relative paths when exec or print0 is used.", "possible_values": "auto, always, never", "short": "none", "short_help": "no", "value_name": "when"}},
+   {"name": "-threads", "fields": {"aliases": "none", "default": "number of available CPU cores, up to 64", "description": "Set the number of threads to use for searching and executing.", "possible_values": "none", "short": "-j", "short_help": "no", "value_name": "num"}},
+   {"name": "-type", "fields": {"aliases": "none", "default": "none", "description": "Filter the search by entry type.", "possible_values": "file, directory, symlink, block-device, char-device, executable, empty, socket, pipe", "short": "-t", "short_help": "yes", "value_name": "filetype"}},
+   {"name": "-unrestricted", "fields": {"aliases": "none", "default": "false", "description": "Perform an unrestricted search, including ignored and hidden files.", "possible_values": "none", "short": "-u", "short_help": "no", "value_name": "none"}},
+   {"name": "path", "fields": {"aliases": "none", "default": "current directory", "description": "The root directories for the filesystem search.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "path"}},
+   {"name": "pattern", "fields": {"aliases": "none", "default": "none", "description": "The search pattern, a regular expression unless --glob is used.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "pattern"}}
   ]},
-  {"file": "src/cli.rs", "type": "file_type_value#fields", "key": "9a35551d5721f918", "facts": [
-   {"name": "blockdevice", "fields": {"description": "Matches block devices, with the short alias b."}},
-   {"name": "chardevice", "fields": {"description": "Matches character devices, with the short alias c."}},
-   {"name": "directory", "fields": {"description": "Matches directories, with the aliases d and dir."}},
-   {"name": "empty", "fields": {"description": "Matches empty files or directories, with the short alias e."}},
-   {"name": "executable", "fields": {"description": "Matches files that are executable by the current effective user, with the short alias x."}},
-   {"name": "file", "fields": {"description": "Matches regular files, with the short alias f."}},
-   {"name": "pipe", "fields": {"description": "Matches named pipes (FIFOs), with the short alias p."}},
-   {"name": "socket", "fields": {"description": "Matches sockets, with the short alias s."}},
-   {"name": "symlink", "fields": {"description": "Matches symbolic links, with the short alias l."}}
+  {"file": "src/cli.rs", "type": "file_type_value", "key": "a535221d55f4f40b", "facts": [
+   {"name": "block-device", "fields": {"aliases": "b", "description": "A block device"}, "evidence": [{"line": 841, "quote": "BlockDevice,"}]},
+   {"name": "char-device", "fields": {"aliases": "c", "description": "A character device"}, "evidence": [{"line": 843, "quote": "CharDevice,"}]},
+   {"name": "directory", "fields": {"aliases": "d, dir", "description": "A directory"}, "evidence": [{"line": 837, "quote": "Directory,"}]},
+   {"name": "empty", "fields": {"aliases": "e", "description": "Empty files or directories"}, "evidence": [{"line": 848, "quote": "Empty,"}]},
+   {"name": "executable", "fields": {"aliases": "x", "description": "A file which is executable by the current effective user"}, "evidence": [{"line": 846, "quote": "Executable,"}]},
+   {"name": "file", "fields": {"aliases": "f", "description": "A regular file"}, "evidence": [{"line": 835, "quote": "File,"}]},
+   {"name": "pipe", "fields": {"aliases": "p", "description": "Named pipe (FIFO)"}, "evidence": [{"line": 852, "quote": "Pipe,"}]},
+   {"name": "socket", "fields": {"aliases": "s", "description": "Socket"}, "evidence": [{"line": 850, "quote": "Socket,"}]},
+   {"name": "symlink", "fields": {"aliases": "l", "description": "A symbolic link"}, "evidence": [{"line": 839, "quote": "Symlink,"}]}
+  ]},
+  {"file": "src/cli.rs", "type": "file_type_value#fields", "key": "ff197167342b2845", "facts": [
+   {"name": "blockdevice", "fields": {"description": "Matches block devices, selected with `--type` as `b` or `block-device`."}},
+   {"name": "chardevice", "fields": {"description": "Matches character devices, selected with `--type` as `c` or `char-device`."}},
+   {"name": "directory", "fields": {"description": "Matches directories, selected with `--type` as `d`, `dir` or `directory`."}},
+   {"name": "empty", "fields": {"description": "Matches empty files or directories, selected with `--type` as `e` or `empty`."}},
+   {"name": "executable", "fields": {"description": "A file which is executable by the current effective user, selected with `--type` as `x` or `executable`."}},
+   {"name": "file", "fields": {"description": "Matches regular files, selected with `--type` as `f` or `file`."}},
+   {"name": "pipe", "fields": {"description": "Matches named pipes (FIFOs), selected with `--type` as `p` or `pipe`."}},
+   {"name": "socket", "fields": {"description": "Matches socket files, selected with `--type` as `s` or `socket`."}},
+   {"name": "symlink", "fields": {"description": "Matches symbolic links, selected with `--type` as `l` or `symlink`."}}
   ]},
   {"file": "src/filesystem.rs", "type": "env_var#fields", "key": "da059c6edd5a4c03", "facts": [
    {"name": "msystem", "fields": {"purpose": "On Windows, a non-empty value (set by MSYS/MSYS2) makes fd use '/' as the path separator instead of '\\'."}}
@@ -80,10 +144,15 @@
    {"name": "={/}", "fields": {"description": "Replaced with the basename of the input path, i.e. the file name including its extension."}},
    {"name": "={}", "fields": {"description": "Replaced with the input path as given, with the path separator optionally substituted."}}
   ]},
-  {"file": "src/main.rs", "type": "env_var#fields", "key": "c2d1005267499448", "facts": [
-   {"name": "nocolor", "fields": {"purpose": "When set to a non-empty value and color is set to auto, fd disables colored output."}},
-   {"name": "term", "fields": {"purpose": "On Windows, if enabling ANSI support fails, its presence still lets fd treat the terminal as supporting ANSI colors when color is set to auto."}}
-  ]}
+  {"file": "src/main.rs", "type": "env_var", "key": "5207e44cce64cf3d", "facts": [
+   {"name": "NO_COLOR", "fields": {"purpose": "When set to a non-empty value and color mode is auto, disables colored output."}, "evidence": [{"line": 279, "quote": "let no_color = env::var_os(\"NO_COLOR\").is_some_and(|x| !x.is_empty());"}]},
+   {"name": "TERM", "fields": {"purpose": "On Windows, its presence counts as ANSI color support when enabling ANSI support fails."}, "evidence": [{"line": 269, "quote": "nu_ansi_term::enable_ansi_support().is_ok() || std::env::var_os(\"TERM\").is_some();"}]}
+  ]},
+  {"file": "src/main.rs", "type": "env_var#fields", "key": "8e980375166dd516", "facts": [
+   {"name": "nocolor", "fields": {"purpose": "When set to a non-empty value, disables colored output in automatic color mode."}},
+   {"name": "term", "fields": {"purpose": "On Windows, when enabling ANSI support fails, its presence makes fd assume the terminal supports ANSI colors."}}
+  ]},
+  {"file": "src/walk.rs", "type": "env_var", "key": "b426dc3966e34aed", "facts": []}
  ],
  "values": [
   {"type": "cargo_feature", "name": "base", "window": "8e54409feff76bc6", "fields": {"enabled_by_default": "no"}},
@@ -99,6 +168,7 @@
   {"type": "cli_flag", "name": "--changed-before", "window": "3379e4a7326d706f", "fields": {"aliases": "change-older-than, older", "default": "none", "description": "Filter by file modification time, showing entries older than the given date or duration.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "date|dur"}},
   {"type": "cli_flag", "name": "--changed-within", "window": "15ad9be5c6e3aadc", "fields": {"aliases": "change-newer-than, newer, changed-after", "default": "none", "description": "Filter by file modification time, showing entries newer than the given date or duration.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "date|dur"}},
   {"type": "cli_flag", "name": "--color", "window": "09619476e9b79002", "fields": {"aliases": "none", "default": "auto", "description": "Declare when to use color for the pattern match output.", "possible_values": "auto, always, never", "short": "-c", "short_help": "yes", "value_name": "when"}},
+  {"type": "cli_flag", "name": "--count", "window": "e6bc7cbf6f30d860", "fields": {"aliases": "none", "default": "false", "description": "Print only the number of search results instead of the results themselves.", "possible_values": "none", "short": "none", "short_help": "yes", "value_name": "none"}},
   {"type": "cli_flag", "name": "--exact", "window": "ece8eef7776d47b1", "fields": {"aliases": "none", "default": "false", "description": "Match the entire filename exactly, without substring matching.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "none"}},
   {"type": "cli_flag", "name": "--exact-depth", "window": "3e3ed2fc20beaa9c", "fields": {"aliases": "none", "default": "none", "description": "Only show search results at the exact given depth.", "possible_values": "none", "short": "none", "short_help": "no", "value_name": "depth"}},
   {"type": "cli_flag", "name": "--exclude", "window": "04eb80429b17507f", "fields": {"aliases": "none", "default": "none", "description": "Exclude entries that match the given glob pattern.", "possible_values": "none", "short": "-E", "short_help": "yes", "value_name": "glob"}},
@@ -158,10 +228,10 @@
   {"type": "placeholder_token", "name": "{}", "window": "62a4c3f1d914a847", "fields": {"description": "A placeholder token that will be replaced with the path of the search result (`documents/images/party.jpg`)."}}
  ],
  "docs": [
-  {"doc": "README.md", "type": "cargo_feature", "key": "2a93de395aeb4215", "lines": [
-   {"line": 456, "names": ["use-jemalloc"], "quote": "The released Linux binaries use jemalloc, through the `use-jemalloc` feature, which is enabled by default for"}
+  {"doc": "README.md", "type": "cargo_feature", "key": "c0b92e8e5f1f24ba", "lines": [
+   {"line": 457, "names": ["use-jemalloc"], "quote": "The released Linux binaries use jemalloc, through the `use-jemalloc` feature, which is enabled by default for"}
   ]},
-  {"doc": "README.md", "type": "cli_flag", "key": "5f2b8493dc25cd34", "lines": [
+  {"doc": "README.md", "type": "cli_flag", "key": "b1f7e8acd1acf959", "lines": [
    {"line": 99, "names": ["--extension"], "quote": "`--extension`) option. Here, we search for all Markdown files in the fd repository:"},
    {"line": 117, "names": ["--glob"], "quote": "To find files with exactly the provided search pattern, use the `-g` (or `--glob`) option:"},
    {"line": 126, "names": ["--hidden"], "quote": "search results. To disable this behavior, we can use the `-H` (or `--hidden`) option:"},
@@ -176,6 +246,7 @@
    {"line": 249, "names": ["--exclude"], "quote": "directories. We can use the `-E` (or `--exclude`) option for this. It takes an arbitrary glob"},
    {"line": 281, "names": ["--hidden"], "quote": "are not included in output if you use the `--hidden` option."},
    {"line": 286, "names": ["--exec-batch"], "quote": "If you only want to remove files, you can use the `--exec-batch`/`-X` option to call `rm`. For"},
+   {"line": 312, "names": ["path", "pattern"], "quote": "Usage: fd [OPTIONS] [pattern] [path]..."},
    {"line": 315, "names": ["--glob", "pattern"], "quote": "[pattern] the search pattern (a regular expression, unless '--glob' is used; optional)"},
    {"line": 316, "names": ["path"], "quote": "[path]... the root directories for the filesystem search (optional, requires pattern first)"},
    {"line": 319, "names": ["--hidden"], "quote": "-H, --hidden Search hidden files and directories"},
@@ -201,38 +272,43 @@
    {"line": 341, "names": ["--color"], "quote": "-c, --color <when> When to use colors [default: auto] [possible values: auto,"},
    {"line": 343, "names": ["--hyperlink"], "quote": "--hyperlink[=<when>] Add hyperlinks to output paths [default: never] [possible"},
    {"line": 345, "names": ["--ignore-contain"], "quote": "--ignore-contain <name> Ignore directories containing the named entry"},
-   {"line": 374, "names": ["--unrestricted"], "quote": "search by default. The options `-u`/`--unrestricted` option is needed here for"},
-   {"line": 400, "names": ["--unrestricted"], "quote": "use the options `-u`/`--unrestricted` option (or `-HI` to enable hidden and ignored files):"},
-   {"line": 407, "names": ["--full-path"], "quote": "full path (similar to the `-path` option of `find`) you need to use the `--full-path`"},
-   {"line": 477, "names": ["--type"], "quote": "export FZF_DEFAULT_COMMAND='fd --type file'"},
-   {"line": 485, "names": ["--exclude", "--follow", "--hidden", "--type"], "quote": "export FZF_DEFAULT_COMMAND='fd --type file --follow --hidden --exclude .git'"},
-   {"line": 490, "names": ["--color", "--type"], "quote": "export FZF_DEFAULT_COMMAND=\"fd --type file --color=always\""},
-   {"line": 505, "names": ["--type"], "quote": "fd --type f -e pdf . $HOME | rofi -keep-right -dmenu -i -p FILES -multi-select | xargs -I {} xdg-open {}"},
-   {"line": 533, "names": ["--extension"], "quote": "❯ fd --extension rs | tree --fromfile"},
-   {"line": 549, "names": ["--exec", "--exec-batch"], "quote": "its `-x`/`--exec` and `-X`/`--exec-batch` options. If you prefer, you can still use"}
+   {"line": 346, "names": ["--count"], "quote": "--count Print the number of results instead of the results"},
+   {"line": 375, "names": ["--unrestricted"], "quote": "search by default. The options `-u`/`--unrestricted` option is needed here for"},
+   {"line": 401, "names": ["--unrestricted"], "quote": "use the options `-u`/`--unrestricted` option (or `-HI` to enable hidden and ignored files):"},
+   {"line": 408, "names": ["--full-path"], "quote": "full path (similar to the `-path` option of `find`) you need to use the `--full-path`"},
+   {"line": 478, "names": ["--type"], "quote": "export FZF_DEFAULT_COMMAND='fd --type file'"},
+   {"line": 486, "names": ["--exclude", "--follow", "--hidden", "--type"], "quote": "export FZF_DEFAULT_COMMAND='fd --type file --follow --hidden --exclude .git'"},
+   {"line": 491, "names": ["--color", "--type"], "quote": "export FZF_DEFAULT_COMMAND=\"fd --type file --color=always\""},
+   {"line": 506, "names": ["--type"], "quote": "fd --type f -e pdf . $HOME | rofi -keep-right -dmenu -i -p FILES -multi-select | xargs -I {} xdg-open {}"},
+   {"line": 534, "names": ["--extension"], "quote": "❯ fd --extension rs | tree --fromfile"},
+   {"line": 550, "names": ["--exec", "--exec-batch"], "quote": "its `-x`/`--exec` and `-X`/`--exec-batch` options. If you prefer, you can still use"},
+   {"line": 784, "names": ["--gen-completions"], "quote": "You can also generate completions directly using `fd --gen-completions <shell>`:"},
+   {"line": 788, "names": ["--gen-completions"], "quote": "fd --gen-completions bash > ~/.local/share/bash-completion/completions/fd"},
+   {"line": 791, "names": ["--gen-completions"], "quote": "fd --gen-completions zsh > ~/.zfunc/_fd"},
+   {"line": 794, "names": ["--gen-completions"], "quote": "fd --gen-completions fish > ~/.config/fish/completions/fd.fish"},
+   {"line": 797, "names": ["--gen-completions"], "quote": "fd --gen-completions powershell >> $PROFILE"}
   ]},
-  {"doc": "README.md", "type": "env_var", "key": "876b3bb3d47a4026", "lines": [
-   {"line": 421, "names": ["NO_COLOR"], "quote": "`fd` also honors the [`NO_COLOR`](https://no-color.org/) environment variable."}
+  {"doc": "README.md", "type": "env_var", "key": "c966ab98088e801f", "lines": [
+   {"line": 422, "names": ["NO_COLOR"], "quote": "`fd` also honors the [`NO_COLOR`](https://no-color.org/) environment variable."}
   ]},
-  {"doc": "README.md", "type": "file_type_value", "key": "0f8d313443203be7", "lines": [
+  {"doc": "README.md", "type": "file_type_value", "key": "27733d1ee873a67c", "lines": [
    {"line": 330, "names": ["directory", "file", "symlink"], "quote": "-t, --type <filetype> Filter by type: file (f), directory (d/dir), symlink (l),"},
    {"line": 331, "names": ["char-device", "empty", "executable", "pipe", "socket"], "quote": "executable (x), empty (e), socket (s), pipe (p), char-device"},
    {"line": 332, "names": ["block-device"], "quote": "(c), block-device (b)"},
-   {"line": 477, "names": ["file"], "quote": "export FZF_DEFAULT_COMMAND='fd --type file'"},
-   {"line": 485, "names": ["file"], "quote": "export FZF_DEFAULT_COMMAND='fd --type file --follow --hidden --exclude .git'"},
-   {"line": 490, "names": ["file"], "quote": "export FZF_DEFAULT_COMMAND=\"fd --type file --color=always\""}
+   {"line": 478, "names": ["file"], "quote": "export FZF_DEFAULT_COMMAND='fd --type file'"},
+   {"line": 486, "names": ["file"], "quote": "export FZF_DEFAULT_COMMAND='fd --type file --follow --hidden --exclude .git'"},
+   {"line": 491, "names": ["file"], "quote": "export FZF_DEFAULT_COMMAND=\"fd --type file --color=always\""}
   ]},
-  {"doc": "README.md", "type": "placeholder_token", "key": "c63b3f225f32d5b6", "lines": [
-   {"line": 207, "names": ["{.}", "{}"], "quote": "fd -e jpg -x convert {} {.}.png"},
+  {"doc": "README.md", "type": "placeholder_token", "key": "c2494596fc877c79", "lines": [
    {"line": 209, "names": ["{.}", "{}"], "quote": "Here, `{}` is a placeholder for the search result. `{.}` is the same, without the file extension."},
    {"line": 230, "names": ["{}"], "quote": "- `{}`: A placeholder token that will be replaced with the path of the search result"},
-   {"line": 232, "names": ["{.}", "{}"], "quote": "- `{.}`: Like `{}`, but without the file extension (`documents/images/party`)."},
+   {"line": 232, "names": ["{.}"], "quote": "- `{.}`: Like `{}`, but without the file extension (`documents/images/party`)."},
    {"line": 233, "names": ["{/}"], "quote": "- `{/}`: A placeholder that will be replaced by the basename of the search result (`party.jpg`)."},
    {"line": 234, "names": ["{//}"], "quote": "- `{//}`: The parent of the discovered path (`documents/images`)."},
    {"line": 235, "names": ["{/.}"], "quote": "- `{/.}`: The basename, with the extension removed (`party`)."},
    {"line": 238, "names": ["{}"], "quote": "If you do not include a placeholder, *fd* automatically adds a `{}` at the end."},
-   {"line": 451, "names": ["{//}", "{/}", "{}"], "quote": "Depending on your shell, you may need to quote the placeholders (`{}`, `{/}`, `{//}`,"},
-   {"line": 452, "names": ["{.}", "{/.}"], "quote": "`{.}`, `{/.}`) to prevent the shell from interpreting them before `fd` sees them."}
+   {"line": 452, "names": ["{//}", "{/}", "{}"], "quote": "Depending on your shell, you may need to quote the placeholders (`{}`, `{/}`, `{//}`,"},
+   {"line": 453, "names": ["{.}", "{/.}"], "quote": "`{.}`, `{/.}`) to prevent the shell from interpreting them before `fd` sees them."}
   ]}
  ],
  "written": {
