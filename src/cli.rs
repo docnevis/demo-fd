@@ -622,6 +622,15 @@ pub struct Opts {
     )]
     pub quiet: bool,
 
+    /// Print only the number of search results, instead of the results themselves.
+    #[arg(
+        long,
+        conflicts_with_all(&["quiet", "list_details", "exec", "exec_batch"]),
+        help = "Print the number of results instead of the results",
+        long_help
+    )]
+    pub count: bool,
+
     /// Enable the display of filesystem errors for situations such as
     /// insufficient permissions or dead symlinks.
     #[arg(
