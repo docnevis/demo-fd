@@ -226,12 +226,14 @@ passing them to `echo`. In practice, it is often clearer to write `fd pattern pa
 
 The syntax for generating commands is similar to that of [GNU Parallel](https://www.gnu.org/software/parallel/):
 
+<!-- docnevis:begin id=readme-placeholder -->
 - `{}`: A placeholder token that will be replaced with the path of the search result
   (`documents/images/party.jpg`).
 - `{.}`: Like `{}`, but without the file extension (`documents/images/party`).
 - `{/}`: A placeholder that will be replaced by the basename of the search result (`party.jpg`).
 - `{//}`: The parent of the discovered path (`documents/images`).
 - `{/.}`: The basename, with the extension removed (`party`).
+<!-- docnevis:end -->
 
 If you do not include a placeholder, *fd* automatically adds a `{}` at the end.
 

@@ -1,0 +1,96 @@
+# DocNevis recipes: search rules written by AI and accepted only after they
+# reproduced the AI's verified facts exactly.
+# Re-learn with `docnevis recipes learn`.
+version: 1
+recipes:
+- fact_type: cli_option
+  glob: src/cli.rs
+  pattern: '#\[arg\((?=(?:[^)]|\)(?!\]))*?\blong\s*[,)])(?!(?:[^)]|\)(?!\]))*?\bhide\s*=\s*true\b)(?!(?:[^)]|\)(?!\]))*?\baliases\()(?:(?=(?:[^)]|\)(?!\]))*?\bvalue_name\s*=\s*"(?P<value_name>[^"]*)"))?(?:[^)]|\)(?!\]))*\)\]\s*(?:pub\s+)?(?P<field>\w+)\s*:'
+  exclude: {}
+  name_format: --{field|kebab}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 42
+    date: '2026-12-09'
+- fact_type: cli_option
+  glob: src/cli.rs
+  pattern: '#\[arg\((?!(?:[^)]|\)(?!\]))*?\b(?:long|short)\b)(?!(?:[^)]|\)(?!\]))*?\bhide\s*=\s*true\b)(?:(?=(?:[^)]|\)(?!\]))*?\bvalue_name\s*=\s*"(?P<value_name>[^"]*)"))?(?:[^)]|\)(?!\]))*\)\]\s*(?:pub\s+)?(?P<name>\w+)\s*:'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 42
+    date: '2026-12-09'
+- fact_type: cli_option
+  glob: src/cli.rs
+  pattern: \.long\("(?P<n>[^"]+)"\)(?:(?=(?s:.*?)\.value_name\("(?P<value_name>[^"]*)"\)))?
+  exclude: {}
+  name_format: --{n}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 42
+    date: '2026-12-09'
+- fact_type: file_type_value
+  glob: src/cli.rs
+  pattern: ^[ \t]*#\[value\(alias = "(?P<aliases>[^"]*)"\)\]\n[ \t]*(?P<variant>[A-Z]\w*),
+  exclude: {}
+  name_format: '{variant|kebab}'
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 9
+    date: '2026-12-09'
+- fact_type: file_type_value
+  glob: src/cli.rs
+  pattern: ^[ \t]*#\[value\(alias = "(?P<a1>[^"]*)", alias = "(?P<a2>[^"]*)"\)\]\n[ \t]*(?P<variant>[A-Z]\w*),
+  exclude: {}
+  name_format: '{variant|kebab}'
+  field_formats:
+    aliases: '{a1}, {a2}'
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 9
+    date: '2026-12-09'
+- fact_type: placeholder
+  glob: src/fmt/mod.rs
+  pattern: ^\s*Self::\w+ => f\.write_str\("(?P<name>\{[^"{}]*\})"\)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 5
+    date: '2026-12-09'
+- fact_type: env_var
+  glob: src/**/*.rs
+  pattern: \benv::var(?:_os)?\("(?P<name>[A-Za-z_][A-Za-z0-9_]*)"\)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 4
+    date: '2026-12-09'
+- fact_type: env_var
+  glob: src/**/*.rs
+  pattern: LsColors::from_env\(\)[^\n]*?LsColors::from_string\(DEFAULT_(?P<name>[A-Z][A-Z0-9_]*)\)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 4
+    date: '2026-12-09'
+- fact_type: cargo_feature
+  glob: Cargo.toml
+  pattern: (?:^\[features\][ \t]*\n|\G)(?:[ \t#"\]][^\n]*\n|\n)*(?P<name>[A-Za-z0-9_.-]+)[ \t]*=[^\n]*\n?
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 4
+    date: '2026-12-09'
+no_facts:
+  placeholder:
+  - src/exec/mod.rs
+  - src/fmt/input.rs
