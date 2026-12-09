@@ -1,0 +1,136 @@
+# DocNevis recipes: search rules written by AI and accepted only after they
+# reproduced the AI's verified facts exactly.
+# Re-learn with `docnevis recipes learn`.
+version: 1
+recipes:
+- fact_type: cli_option
+  glob: src/cli.rs
+  pattern: '#\[arg\(\s*long\b(?!\s*=)(?:(?=(?:(?!\)\]\s)[^;])*?value_name = "(?P<value_name>[^"]*)"))?(?:(?!hide = true)[^;])*?\)\]\s*(?:pub\s+)?(?P<field>\w+)\s*:'
+  exclude: {}
+  name_format: --{field|kebab}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 47
+    date: '2026-12-09'
+- fact_type: cli_option
+  glob: src/cli.rs
+  pattern: '#\[arg\(\s*long\s*=\s*"(?P<lname>[^"]+)"(?:(?=(?:(?!\)\]\s)[^;])*?value_name = "(?P<value_name>[^"]*)"))?(?:(?!hide = true)[^;])*?\)\]'
+  exclude: {}
+  name_format: --{lname}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 47
+    date: '2026-12-09'
+- fact_type: cli_option
+  glob: src/cli.rs
+  pattern: '#\[arg\(\s*short\s*=\s*''(?P<s>[^''])''(?:(?!hide = true)[^;])*?\)\]'
+  exclude: {}
+  name_format: -{s}
+  field_formats:
+    short: -{s}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 47
+    date: '2026-12-09'
+- fact_type: cli_option
+  glob: src/cli.rs
+  pattern: \.long\("(?P<lname>[^"]+)"\)
+  exclude: {}
+  name_format: --{lname}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 47
+    date: '2026-12-09'
+- fact_type: cli_argument
+  glob: src/cli.rs
+  pattern: '#\[arg\((?:action = [\w:]+,)?\s*value_name = "(?P<name>[^"]+)",\s*help = "(?P<description>[^"]*)"'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 2
+    date: '2026-12-09'
+- fact_type: option_value
+  glob: src/cli.rs
+  pattern: (?<=enum FileType \{[^}]*)^[ \t]*\K(?P<name>[A-Z]\w*),[ \t]*$
+  exclude: {}
+  name_format: '{name|kebab}'
+  field_formats:
+    option: --type
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 18
+    date: '2026-12-09'
+- fact_type: option_value
+  glob: src/cli.rs
+  pattern: (?<=enum ColorWhen \{[^}]*)^[ \t]*///[ \t]*(?P<description>[^\n]*)\n[ \t]*\K(?P<name>[A-Z]\w*),[ \t]*$
+  exclude: {}
+  name_format: '{name|kebab}'
+  field_formats:
+    option: --color
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 18
+    date: '2026-12-09'
+- fact_type: option_value
+  glob: src/cli.rs
+  pattern: (?<=enum HyperlinkWhen \{[^}]*)^[ \t]*///[ \t]*(?P<description>[^\n]*)\n[ \t]*\K(?P<name>[A-Z]\w*),[ \t]*$
+  exclude: {}
+  name_format: '{name|kebab}'
+  field_formats:
+    option: --hyperlink
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 18
+    date: '2026-12-09'
+- fact_type: option_value
+  glob: src/cli.rs
+  pattern: (?<=enum StripCwdWhen \{[^}]*)^[ \t]*///[ \t]*(?P<description>[^\n]*)\n[ \t]*\K(?P<name>[A-Z]\w*),[ \t]*$
+  exclude: {}
+  name_format: '{name|kebab}'
+  field_formats:
+    option: --strip-cwd-prefix
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 18
+    date: '2026-12-09'
+- fact_type: placeholder
+  glob: src/fmt/mod.rs
+  pattern: ^\s*Self::\w+\s*=>\s*f\.write_str\("(?P<name>\{[^"]*\})"\)\?,
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 5
+    date: '2026-12-09'
+- fact_type: env_var
+  glob: src/**/*.rs
+  pattern: \benv::var(?:_os)?\(\s*"(?P<name>[A-Za-z_][A-Za-z0-9_]*)"
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 3
+    date: '2026-12-09'
+- fact_type: cargo_feature
+  glob: Cargo.toml
+  pattern: (?<=^\[features\][ \t]*\n(?:[^\[\n][^\n]*\n|\n)*)^(?P<name>[A-Za-z0-9_][A-Za-z0-9_.-]*)[ \t]*=
+  exclude:
+    name: default
+  written_by: claude-opus-5-5
+  verified:
+    commit: 10f33263de173eb636121cc16827d29fbbef27ee
+    facts: 3
+    date: '2026-12-09'
+no_facts:
+  placeholder:
+  - src/exec/mod.rs
+  - src/fmt/input.rs
