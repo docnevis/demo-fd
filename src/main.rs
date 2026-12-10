@@ -315,6 +315,7 @@ fn construct_config(mut opts: Opts) -> Result<Config> {
         one_file_system: opts.one_file_system,
         null_separator: opts.null_separator,
         quiet: opts.quiet,
+        count: opts.count,
         max_depth: opts.max_depth(),
         min_depth: opts.min_depth(),
         prune: opts.prune,

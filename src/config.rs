@@ -62,6 +62,9 @@ pub struct Config {
     /// if there's at least one match. Otherwise, the exit code will be 1.
     pub quiet: bool,
 
+    /// If true, the program prints only the number of search results.
+    pub count: bool,
+
     /// Time to buffer results internally before streaming to the console. This is useful to
     /// provide a sorted output, in case the total execution time is shorter than
     /// `max_buffer_time`.
