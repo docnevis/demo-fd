@@ -203,6 +203,16 @@ impl<'a, W: Write> ReceiverBuffer<'a, W> {
                                 return Err(ExitCode::HasResults(true));
                             }
 
+                            if self.config.count {
+                                self.num_results += 1;
+                                if let Some(max_results) = self.config.max_results
+                                    && self.num_results >= max_results
+                                {
+                                    return self.stop();
+                                }
+                                continue;
+                            }
+
                             match self.mode {
                                 ReceiverMode::Buffering => {
                                     self.buffer.push(dir_entry);
@@ -278,6 +288,14 @@ impl<'a, W: Write> ReceiverBuffer<'a, W> {
 
     /// Stop looping.
     fn stop(&mut self) -> Result<(), ExitCode> {
+        if self.config.count {
+            if writeln!(self.stdout, "{}", self.num_results).is_err() {
+                return Err(ExitCode::GeneralError);
+            }
+            self.flush()?;
+            return Err(ExitCode::Success);
+        }
+
         if self.mode == ReceiverMode::Buffering {
             self.buffer.sort();
             self.stream()?;
